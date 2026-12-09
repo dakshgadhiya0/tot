@@ -1,0 +1,7 @@
+{% if role=='admin' %}
+<p>Admin logged</p>
+{% elif role=='member' %}
+<p>Member logged</p>
+{% else %}
+<p>Welcome {{role}}</p>
+{% endif %}

@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        <form action='/' method='POST' enctype='multipart/form-data'>
+            {{form.csrf_token}}
+            <p>{{form.username.label}}: {{form.username}}</p>
+            <p>{{form.password.label}}: {{form.password}}</p>
+            <p>{{form.submit}}</p>
+        </form>
+    </body>
+</html>

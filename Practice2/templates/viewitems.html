@@ -1,0 +1,14 @@
+<!doctype html>
+<html>
+    <body>
+        {% for item in items %}
+        Itemname: {{item.itemname}}<br/>
+        Type: {{item.type}}<br/>
+        Price: {{item.price}}<br/>
+        Quantity: {{item.qty}}<br/>
+        <br/>
+        <br/>
+        {% endfor %}
+        <a href="/store"><button>Go back</button></a>
+    </body>
+</html>

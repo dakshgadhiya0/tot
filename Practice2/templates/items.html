@@ -1,0 +1,15 @@
+<!doctype html>
+<html>
+    <body>
+        <form action='/additems' method='POST' enctype='multipart/form-data'>
+            {{form.csrf_token}}
+            {{form.itemname.label}}: {{form.itemname}}<br/>
+            {{form.type.label}}{{form.type}}
+            {{form.price.label}}:{{form.price}}
+            {{form.qty.label}}:{{form.qty}}<br/><br/>
+            {{form.submit}}
+        </form>
+        <br/>
+        <a href="/store"><button>Go back</button></a>
+    </body>
+</html>

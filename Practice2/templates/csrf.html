@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>CSRF PROTECTION DEMO</title>
+    </head>
+    <body>
+        <h2>Protected Form (CSRF Token Required)</h2>
+        <form action="{{ url_for('index') }}" method='POST'>
+            {{form.hidden_tag()}}
+            <label for="Name">Your Name</label>
+            {{form.name()}}
+            {{form.submit()}}
+        </form>
+        <br/>
+        <h2>Unprotected Form (No CSRF Token)</h2>
+        <form action="{{ url_for('unprotected_form')}}" method='POST'>
+            <label for="Name">Your Name</label>
+            <input type='text' name='Name' required>
+            <button type='submit'>Submit</button>
+        </form>
+
+        {% with messages=get_flashed_messages(with_categories=True) %}
+            {% if messages %}
+                {% for category,message in messages %}
+                    <p style="color:{{'red' if category=='danger' else 'green'}}">{{message}}</p>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </body>
+</html>
